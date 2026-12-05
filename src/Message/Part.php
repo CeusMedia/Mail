@@ -532,7 +532,6 @@ abstract class Part
 		if( FALSE === $fileInfo )
 			throw new RuntimeException( 'fileinfo is not available' );
 		$type	= finfo_file( $fileInfo, $filePath );
-		finfo_close( $fileInfo );
 		return FALSE !== $type ? $type : NULL;
 	}
 

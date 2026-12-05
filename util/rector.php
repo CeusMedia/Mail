@@ -14,10 +14,7 @@ return static function (RectorConfig $rectorConfig): void {
 	$skipFiles		= [];
 
 	$rectorConfig->sets([
-		LevelSetList::UP_TO_PHP_74,
-//		LevelSetList::UP_TO_PHP_80,
-//		LevelSetList::UP_TO_PHP_81,
-//		LevelSetList::UP_TO_PHP_82,
+		LevelSetList::UP_TO_PHP_85,
 	]);
 
 	$skipRules	= [

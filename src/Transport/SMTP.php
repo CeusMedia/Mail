@@ -191,8 +191,7 @@ class SMTP implements SmtpConnection
 	 */
 	public function send( Message $message ): array
 	{
-		if( NULL === $this->socket )
-			$this->socket	= new SmtpSocket( $this->host, $this->port );
+		$this->socket ??= new SmtpSocket( $this->host, $this->port );
 		$this->socket->setImplicitTls( $this->isSecure && $this->isImplicitTls, $this->cryptoMode );
 		//  options of a socket given by setSocket() are kept, own options win; base taken once, so own options can be undone
 		$this->socketSslOptions	??= $this->socket->getSslOptions();

@@ -43,7 +43,7 @@ use Iterator;
  *	@license		https://www.gnu.org/licenses/gpl-3.0.txt GPL 3
  *	@link			https://github.com/CeusMedia/Mail
  */
-class Collection implements Countable, Iterator
+class Collection implements Countable, Iterator, \Stringable
 {
 	/** @var Address[] $list */
 	protected array $list		= [];

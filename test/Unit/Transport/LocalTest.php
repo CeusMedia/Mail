@@ -23,9 +23,7 @@ class LocalTest extends TestCase
 	 */
 	protected function getValidateMethod(): ReflectionMethod
 	{
-		$method	= new ReflectionMethod( Local::class, 'validateParameters' );
-		$method->setAccessible( TRUE );
-		return $method;
+		return new ReflectionMethod( Local::class, 'validateParameters' );
 	}
 
 	/**

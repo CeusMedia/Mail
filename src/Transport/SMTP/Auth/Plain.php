@@ -48,12 +48,6 @@ class Plain implements AuthStrategy
 	/** @var string  $authzId  Authorization identity (optional, may differ from auth id) */
 	protected string $authzId;
 
-	/** @var string  $authId   Authentication identity (username) */
-	protected string $authId;
-
-	/** @var string  $password */
-	protected string $password;
-
 	/**
 	 *	Constructor.
 	 *	@access		public
@@ -61,11 +55,9 @@ class Plain implements AuthStrategy
 	 *	@param		string		$password	SMTP password
 	 *	@param		string		$authzId		Authorization identity (optional, defaults to authId)
 	 */
-	public function __construct( string $authId, string $password, string $authzId = '' )
+	public function __construct( protected string $authId, protected string $password, string $authzId = '' )
 	{
-		$this->authId		= $authId;
-		$this->password	= $password;
-		$this->authzId	= '' !== $authzId ? $authzId : $authId;
+		$this->authzId	= '' !== $authzId ? $authzId : $this->authId;
 	}
 
 	public function getMechanism(): string

@@ -49,6 +49,7 @@ use function openssl_pkey_get_private;
 use function openssl_sign;
 use function preg_match;
 use function preg_replace;
+use function str_contains;
 use function strlen;
 use function strpos;
 use function strrpos;
@@ -292,7 +293,7 @@ class Dkim
 	{
 		if( !$this->allow8bit && 1 === preg_match( '/[\x80-\xFF]/', $message ) )
 			throw new RuntimeException( 'Message contains 8bit data, a conversion to 7bit on the way would break the DKIM signature: use base64 or quoted-printable for parts, or allow by setAllow8bit' );
-		$eol		= FALSE !== strpos( $message, "\r\n" ) ? "\r\n" : "\n";
+		$eol		= str_contains( $message, "\r\n" ) ? "\r\n" : "\n";
 		$pos		= strpos( $message, $eol.$eol );
 		$headers	= FALSE === $pos ? $message : substr( $message, 0, $pos );
 		$body		= FALSE === $pos ? '' : substr( $message, $pos + 2 * strlen( $eol ) );
@@ -349,7 +350,7 @@ class Dkim
 	protected function getHeaderNamesToSign( string $headers ): array
 	{
 		$present	= array_map(
-			static fn( string $field ): string => Canonicalizer::getFieldName( $field ),
+			Canonicalizer::getFieldName( ... ),
 			Canonicalizer::splitHeaderFields( $headers )
 		);
 		if( !in_array( 'from', $present, TRUE ) )

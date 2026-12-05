@@ -37,6 +37,7 @@ use function implode;
 use function in_array;
 use function preg_replace;
 use function rtrim;
+use function str_contains;
 use function str_replace;
 use function strlen;
 use function strpos;
@@ -208,7 +209,7 @@ class Canonicalizer
 	 */
 	public static function splitHeaderFields( string $headers ): array
 	{
-		$eol	= FALSE !== strpos( $headers, "\r\n" ) ? "\r\n" : "\n";
+		$eol	= str_contains( $headers, "\r\n" ) ? "\r\n" : "\n";
 		$fields	= [];
 		foreach( explode( $eol, rtrim( $headers, "\r\n" ) ) as $line ){
 			if( 0 !== strlen( $line ) && in_array( $line[0], [' ', "\t"], TRUE ) ){

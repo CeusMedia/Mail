@@ -57,7 +57,6 @@ class Upload
 	];
 
 	protected Bitmask $basicFlags;
-	protected Connection $connection;
 	protected string $folder;
 	protected ?string $error	= NULL;
 
@@ -67,9 +66,8 @@ class Upload
 	 *	@param		string			$folder
 	 *	@param		Bitmask|int		$basicFlags
 	 */
-	public function __construct( Connection $connection, string $folder, Bitmask|int $basicFlags = 0 )
+	public function __construct( protected Connection $connection, string $folder, Bitmask|int $basicFlags = 0 )
 	{
-		$this->connection	= $connection;
 		$this->setFolder( $folder );
 		$this->setBasicFlags( $basicFlags );
 	}
@@ -159,6 +157,6 @@ class Upload
 			$options[]	= "\\Answered";
 		if( $flags->has( Upload::FLAG_FLAGGED ) )
 			$options[]	= "\\Flagged";
-		return join( $options );
+		return join( '', $options );
 	}
 }

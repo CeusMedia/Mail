@@ -121,7 +121,7 @@ class Parser
 				return $this->parseUsingOwn( $string );												//  get collection using own implementation
 			case static::METHOD_IMAP:
 				return $this->parseUsingImap( $string );											//  get collection using IMAP functions
-			case static::METHOD_OWN;
+			case static::METHOD_OWN:
 				return $this->parseUsingOwn( $string, $delimiter );									//  get collection using own implementation
 			default:
 				throw new RangeException( 'No supported parser set' );
@@ -235,7 +235,7 @@ class Parser
 	 */
 	public function setMethod( int $method ): self
 	{
-		$reflection	= new ObjectConstant( get_class( $this ) );
+		$reflection	= new ObjectConstant( static::class );
 		/** @var array $constants */
 		$constants	= $reflection->getAll( 'METHOD' );
 		if( !in_array( $method, $constants, TRUE ) )

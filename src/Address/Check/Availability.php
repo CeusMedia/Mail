@@ -128,7 +128,7 @@ class Availability
 	 *	@return		bool
 	 *	@throws		InvalidArgumentException
 	 */
-	public function test( Address|string $receiver, string $host = NULL, int $port = 587, bool $force = FALSE ): bool
+	public function test( Address|string $receiver, ?string $host = NULL, int $port = 587, bool $force = FALSE ): bool
 	{
 		if( is_string( $receiver ) )
 			$receiver	= new Address( $receiver );

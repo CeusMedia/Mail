@@ -138,9 +138,7 @@ class Section implements Countable
 	public function getFieldsByName( string $name ): array
 	{
 		$name	= strtolower( $name );
-		if( isset( $this->fields[$name] ) )
-			return $this->fields[$name];
-		return [];
+		return $this->fields[$name] ?? [];
 	}
 
 	/**

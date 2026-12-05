@@ -52,7 +52,7 @@ use function ucwords;
  *	@license		https://www.gnu.org/licenses/gpl-3.0.txt GPL 3
  *	@link			https://github.com/CeusMedia/Mail
  */
-class Field
+class Field implements \Stringable
 {
 	/**	@var		Dictionary	$attributes		Dictionary of header attributes */
 	protected Dictionary $attributes;

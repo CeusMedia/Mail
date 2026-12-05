@@ -65,19 +65,13 @@ use function ucfirst;
 class Mailbox
 {
 	/**
-	 * @var MailboxConnection $connection
-	 */
-	protected MailboxConnection $connection;
-
-	/**
 	 * @var string|NULL $reference
 	 */
 	protected ?string $reference		= NULL;
 
-	public function __construct( MailboxConnection $connection )
+	public function __construct( protected MailboxConnection $connection )
 	{
 		self::checkExtensionInstalled();
-		$this->connection	= $connection;
 	}
 
 	public function __destruct()

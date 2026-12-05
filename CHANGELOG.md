@@ -1,6 +1,9 @@
 
 ## Changelog
 
+- 2.9.0 (unreleased)
+	* Require PHP 8.5 and update CeusMedia/Common to 1.2.x.
+	* Update Rector and PHPStan configurations for PHP 8.5.
 - 2.8.0 (unreleased)
 	* Remove deprecated methods: create() of Address, Address\Parser, Address\Renderer, Address\Collection\Parser and Address\Collection\Renderer (use getInstance), Availability::getLastError and getLastErrorValue (use getLastResponse), Client::find (use search).
 	* SMTP: AUTH by strategies (new interface Transport\SMTP\Auth\AuthStrategy): Login, Plain (RFC 4616) and Xoauth2, new method setAuthStrategy; AUTH LOGIN stays default for username and password.

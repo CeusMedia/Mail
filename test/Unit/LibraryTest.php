@@ -24,7 +24,6 @@ class LibraryTest extends TestCase
 		parent::setUp();
 		$ref	= new ReflectionClass( Library::class );
 		$detected	= $ref->getProperty( 'detected' );
-		$detected->setAccessible( TRUE );
 		$detected->setValue( null, FALSE );
 	}
 

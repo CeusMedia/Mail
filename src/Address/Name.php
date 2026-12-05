@@ -63,7 +63,7 @@ class Name
 	 *	@param		string|NULL		$firstname		Firstname, optional
 	 *	@return		void
 	 */
-	public function __construct( string $fullname = NULL, string $surname = NULL, string $firstname = NULL )
+	public function __construct( ?string $fullname = NULL, ?string $surname = NULL, ?string $firstname = NULL )
 	{
 		if( NULL !== $fullname )
 			$this->setFullname( $fullname );

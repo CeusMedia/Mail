@@ -208,7 +208,7 @@ class InlineImage extends MessagePart
 	 *	@throws		IoException					if reading from file failed
 	 *	@todo		scan file for malware
 	 */
-	public function setFile( string $filePath, string $mimeType = NULL, string $encoding = NULL, string $fileName = NULL ): self
+	public function setFile( string $filePath, ?string $mimeType = NULL, ?string $encoding = NULL, ?string $fileName = NULL ): self
 	{
 		$file	= new File( $filePath );
 		if( !$file->exists() )

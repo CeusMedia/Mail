@@ -49,22 +49,14 @@ use function sprintf;
  */
 class Xoauth2 implements AuthStrategy
 {
-	/** @var string  $username   OAuth client email / username */
-	protected string $username;
-
-	/** @var string  $accessToken  OAuth 2.0 access token */
-	protected string $accessToken;
-
 	/**
 	 *	Constructor.
 	 *	@access		public
 	 *	@param		string		$username		OAuth client email or username
 	 *	@param		string		$accessToken	OAuth 2.0 access token
 	 */
-	public function __construct( string $username, string $accessToken )
+	public function __construct( protected string $username, protected string $accessToken )
 	{
-		$this->username		= $username;
-		$this->accessToken	= $accessToken;
 	}
 
 	public function getMechanism(): string

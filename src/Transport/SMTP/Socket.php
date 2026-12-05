@@ -112,7 +112,7 @@ class Socket
 	 *	@todo		to be removed
 	 *	@codeCoverageIgnore
 	 */
-	public static function create( string $host = NULL, int $port = NULL, int $timeout = NULL ): self
+	public static function create( ?string $host = NULL, ?int $port = NULL, ?int $timeout = NULL ): self
 	{
 		Deprecation::getInstance()
 			->setErrorVersion( '2.5' )
@@ -129,7 +129,7 @@ class Socket
 	 *	@param		integer|NULL	$timeout		Timeout (in seconds) on opening connection
 	 *	@return		void
 	 */
-	public function __construct( string $host = NULL, int $port = NULL, ?int $timeout = NULL )
+	public function __construct( ?string $host = NULL, ?int $port = NULL, ?int $timeout = NULL )
 	{
 		if( Str::hasContent( $host ) )
 			$this->setHost( $host );
@@ -249,7 +249,7 @@ class Socket
 	 *	@param		integer|NULL	$timeout	Timeout (in seconds) on opening connection
 	 *	@return		self
 	 */
-	public static function getInstance( string $host = NULL, int $port = NULL, int $timeout = NULL ): self
+	public static function getInstance( ?string $host = NULL, ?int $port = NULL, ?int $timeout = NULL ): self
 	{
 		return new self( $host, $port, $timeout );
 	}

@@ -47,16 +47,21 @@ use CeusMedia\Mail\Util\Str;
 
 use DomainException;
 use RangeException;
+use ReflectionProperty;
 use Throwable;
 
+use function array_any;
 use function array_reverse;
 use function count;
 use function in_array;
 use function is_string;
+use function property_exists;
 use function strcasecmp;
 use function strlen;
+use function strrpos;
 use function strtolower;
 use function strtoupper;
+use function substr;
 use function trim;
 use function ucfirst;
 
@@ -115,11 +120,20 @@ class Message
 	}
 
 	/**
-	 *	Set user agent and version on wake up, if available and not set in object.
-	 *	@return		void
+	 *	Restore message properties, including from the legacy serialized format.
+	 *	@param		array<string,mixed> $data		Serialized properties
 	 */
-	public function __wakeup()
+	public function __unserialize( array $data ): void
 	{
+		foreach( $data as $property => $value ){
+			$position	= strrpos( $property, "\0" );
+			if( FALSE !== $position )
+				$property	= substr( $property, $position + 1 );
+			if( property_exists( $this, $property ) ){
+				$reflection	= new ReflectionProperty( $this, $property );
+				$reflection->setValue( $this, $value );
+			}
+		}
 		if( !Str::hasContent( $this->userAgent ) )
 			$this->setUserAgent( Library::getUserAgent() );
 		if( !Str::hasContent( $this->version ) )
@@ -155,7 +169,7 @@ class Message
 	 *	@return		self			Message object for chaining
 	 *	@throws		IO
 	 */
-	public function addAttachment( string $filePath, string $mimeType = NULL, string $encoding = NULL, string $fileName = NULL ): self
+	public function addAttachment( string $filePath, ?string $mimeType = NULL, ?string $encoding = NULL, ?string $fileName = NULL ): self
 	{
 		$part	= new MessagePartAttachment();
 		$part->setFile( $filePath, $mimeType, $encoding, $fileName );
@@ -211,7 +225,7 @@ class Message
 	 *	@return		self			Message object for chaining
 	 *	@throws		IO
 	 */
-	public function addInlineImage( string $id, string $filePath, string $mimeType = NULL, string $encoding = NULL, string $fileName = NULL ): self
+	public function addInlineImage( string $id, string $filePath, ?string $mimeType = NULL, ?string $encoding = NULL, ?string $fileName = NULL ): self
 	{
 		$part	= new MessagePartInlineImage( $id );
 		$part->setFile( $filePath, $mimeType, $encoding, $fileName );
@@ -253,7 +267,7 @@ class Message
 	 *	@param		string			$type			Type of receiver (TO, CC, BCC), case-insensitive, default: TO
 	 *	@return		self			Message object for chaining
 	 */
-	public function addRecipient( Address|string $address, string $name = NULL, string $type = "TO" ): self
+	public function addRecipient( Address|string $address, ?string $name = NULL, string $type = "TO" ): self
 	{
 		if( is_string( $address ) )
 			$address	= new Address( $address );
@@ -294,7 +308,7 @@ class Message
 	 *	@param		string|NULL		$name			Additional name of address
 	 *	@return		self
 	 */
-	public function addReplyTo( Address|string $address, string $name = NULL ): self
+	public function addReplyTo( Address|string $address, ?string $name = NULL ): self
 	{
 		if( is_string( $address ) )
 			$address	= new Address( $address );
@@ -506,7 +520,7 @@ class Message
 	 *	@param		string|NULL		$encoding		Optional: Types: base64, quoted-printable. Default: none
 	 *	@return		string|NULL
 	 */
-	public function getSubject( string $encoding = NULL ): ?string
+	public function getSubject( ?string $encoding = NULL ): ?string
 	{
 		return $this->subject;
 	}
@@ -553,10 +567,7 @@ class Message
 	 */
 	public function hasAttachments(): bool
 	{
-		foreach( $this->parts as $part )
-			if( $part->isAttachment() )
-				return TRUE;
-		return FALSE;
+		return array_any( $this->parts, static fn( MessagePart $part ): bool => $part->isAttachment() );
 	}
 
 	/**
@@ -566,10 +577,7 @@ class Message
 	 */
 	public function hasHTML(): bool
 	{
-		foreach( $this->parts as $part )
-			if( $part->isHTML() )
-				return TRUE;
-		return FALSE;
+		return array_any( $this->parts, static fn( MessagePart $part ): bool => $part->isHTML() );
 	}
 
 	/**
@@ -579,10 +587,7 @@ class Message
 	 */
 	public function hasInlineImages(): bool
 	{
-		foreach( $this->parts as $part )
-			if( $part->isInlineImage() )
-				return TRUE;
-		return FALSE;
+		return array_any( $this->parts, static fn( MessagePart $part ): bool => $part->isInlineImage() );
 	}
 
 	/**
@@ -592,10 +597,7 @@ class Message
 	 */
 	public function hasMails(): bool
 	{
-		foreach( $this->parts as $part )
-			if( $part->isMail() )
-				return TRUE;
-		return FALSE;
+		return array_any( $this->parts, static fn( MessagePart $part ): bool => $part->isMail() );
 	}
 
 	/**
@@ -605,10 +607,7 @@ class Message
 	 */
 	public function hasRecipients(): bool
 	{
-		foreach( $this->recipients as $collection )
-			if( 0 !== count( $collection ) )
-				return TRUE;
-		return FALSE;
+		return array_any( $this->recipients, static fn( AddressCollection $collection ): bool => 0 !== count( $collection ) );
 	}
 
 	/**
@@ -618,10 +617,7 @@ class Message
 	 */
 	public function hasText(): bool
 	{
-		foreach( $this->parts as $part )
-			if( $part->isText() )
-				return TRUE;
-		return FALSE;
+		return array_any( $this->parts, static fn( MessagePart $part ): bool => $part->isText() );
 	}
 
 	/**
@@ -643,7 +639,7 @@ class Message
 	 *	@param		Address|string	$address		Address to send notification to
 	 *	@param		string|NULL		$name			Additional name of address
 	 */
-	public function setReadNotificationRecipient( Address|string $address, string $name = NULL ): self
+	public function setReadNotificationRecipient( Address|string $address, ?string $name = NULL ): self
 	{
 		if( is_string( $address ) )
 			$address	= new Address( $address );
@@ -660,7 +656,7 @@ class Message
 	 *	@param		string|NULL		$name			Optional: Mail sender name
 	 *	@return		self			Message object for chaining
 	 */
-	public function setSender( Address|string $address, string $name = NULL ): self
+	public function setSender( Address|string $address, ?string $name = NULL ): self
 	{
 		if( is_string( $address ) )
 			$address	= new Address( $address );

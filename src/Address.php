@@ -53,7 +53,7 @@ use RuntimeException;
  *	@license		https://www.gnu.org/licenses/gpl-3.0.txt GPL 3
  *	@link			https://github.com/CeusMedia/Mail
  */
-class Address
+class Address implements \Stringable
 {
 	/**	@var	string|NULL			$domain			Domain of mail address */
 	protected ?string $domain		= NULL;
@@ -70,7 +70,7 @@ class Address
 	 *	@param		string|NULL		$string		Full mail address to parse, optional
 	 *	@return		void
 	 */
-	public function __construct( string $string = NULL )
+	public function __construct( ?string $string = NULL )
 	{
 		if( NULL !== $string ){
 			$this->set( $string );
@@ -133,7 +133,7 @@ class Address
 	 *	@param		string|NULL		$string		Full mail address to parse, optional
 	 *	@return		self
 	 */
-	public static function getInstance( string $string = NULL ): self
+	public static function getInstance( ?string $string = NULL ): self
 	{
 		return new self( $string );
 	}

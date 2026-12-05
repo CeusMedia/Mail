@@ -62,8 +62,8 @@ class Result
 	public Address|string $receiver;
 	public string $status			= self::STATUS_UNKNOWN;
 	public int $code				= 0;
-	public string|NULL $message;
-	public int|string|NULL $id;
+	public string|NULL $message = NULL;
+	public int|string|NULL $id = NULL;
 
 	/**
 	 *	Get result code.

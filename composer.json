@@ -23,14 +23,14 @@
   },
   "minimum-stability": "stable",
   "require": {
-    "php": "^8.3",
+    "php": "^8.5",
     "ext-dom": "*",
     "ext-fileinfo": "*",
     "ext-iconv": "*",
     "ext-imap": "*",
     "ext-json": "*",
     "ext-mbstring": "*",
-    "ceus-media/common": "1.1.* | 1.1.x-dev",
+    "ceus-media/common": "1.2.* | 1.2.x-dev",
     "ceus-media/cache": "0.7.* | 0.7.x-dev",
     "ezyang/htmlpurifier": "^4.19"
   },

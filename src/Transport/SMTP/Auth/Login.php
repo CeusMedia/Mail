@@ -44,22 +44,14 @@ use RuntimeException;
  */
 class Login implements AuthStrategy
 {
-	/** @var string  $username */
-	protected string $username;
-
-	/** @var string  $password */
-	protected string $password;
-
 	/**
 	 *	Constructor.
 	 *	@access		public
 	 *	@param		string		$username	SMTP username
 	 *	@param		string		$password	SMTP password
 	 */
-	public function __construct( string $username, string $password )
+	public function __construct( protected string $username, protected string $password )
 	{
-		$this->username	= $username;
-		$this->password	= $password;
 	}
 
 	public function getMechanism(): string

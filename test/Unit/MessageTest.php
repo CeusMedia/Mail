@@ -498,4 +498,43 @@ class MessageTest extends PhpUnitTestCase
 		self::assertSame( 'New Name <x@example.org>', $message->getHeaders()->getField( 'To' )->getValue() );
 		self::assertCount( 1, $message->getRecipientsByType( 'to' ) );
 	}
+
+	/**
+	 *	@covers		::__unserialize
+	 */
+	public function testSerializeAndUnserialize(): void
+	{
+		$message	= Message::getInstance()
+			->setSubject( 'Serialized message' )
+			->addText( 'Serialized body' );
+		$actual		= unserialize( serialize( $message ) );
+
+		self::assertInstanceOf( Message::class, $actual );
+		self::assertSame( 'Serialized message', $actual->getSubject() );
+		self::assertSame( 'Serialized body', $actual->getText()->getContent() );
+		self::assertSame( $message->getUserAgent(), $actual->getUserAgent() );
+		self::assertSame( $message->getVersion(), $actual->getVersion() );
+	}
+
+	/**
+	 *	@covers		::__unserialize
+	 */
+	public function testUnserializeLegacyMessage(): void
+	{
+		$property	= "\0*\0subject";
+		$serialized	= sprintf(
+			'O:%d:"%s":1:{s:%d:"%s";s:6:"Legacy";}',
+			strlen( Message::class ),
+			Message::class,
+			strlen( $property ),
+			$property
+		);
+		$actual		= unserialize( $serialized );
+		$expected	= Message::getInstance();
+
+		self::assertInstanceOf( Message::class, $actual );
+		self::assertSame( 'Legacy', $actual->getSubject() );
+		self::assertSame( $expected->getUserAgent(), $actual->getUserAgent() );
+		self::assertSame( $expected->getVersion(), $actual->getVersion() );
+	}
 }

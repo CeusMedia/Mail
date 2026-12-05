@@ -56,13 +56,10 @@ use function imap_fetchheader;
 class Mail
 {
 	/**	@var	Connection|NULL				$connection */
-	protected ?Connection $connection;
+	protected ?Connection $connection = NULL;
 
 	/**	@var	ImapConnection|NULL				$rawConnection */
-	protected ?ImapConnection $rawConnection;
-
-	/**	@var	integer							$mailId */
-	protected int $mailId;
+	protected ?ImapConnection $rawConnection = NULL;
 
 	/**	@var	string|NULL						$rawHeader */
 	protected ?string $rawHeader				= NULL;
@@ -75,9 +72,8 @@ class Mail
 	 *	@access		public
 	 *	@param		integer		$mailId			Mail ID as integer
 	 */
-	public function __construct( int $mailId )
+	public function __construct( protected int $mailId )
 	{
-		$this->mailId	= $mailId;
 	}
 
 	/**
