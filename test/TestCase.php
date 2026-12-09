@@ -15,6 +15,8 @@ class TestCase extends PhpUnitTestCase
 	protected string $pathLibrary;
 	protected string $pathTests;
 	protected string $configFile;
+	protected string $version;
+	protected string $phpVersion;
 	protected array $configDefaultKeys	= [
 		'server.host',
 		'server.port',
@@ -28,9 +30,9 @@ class TestCase extends PhpUnitTestCase
 		'security.antivirus',
 	];
 
-	public function __construct( $name = NULL )
+	protected function setUp(): void
 	{
-		parent::__construct( $name );
+		parent::setUp();
 		new DevOutput();
 		$this->pathLibrary		= dirname( __DIR__ ).'/';
 		$this->pathTests		= __DIR__.'/';

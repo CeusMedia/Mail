@@ -7,6 +7,7 @@ use CeusMedia\Mail\Message\Signer\Canonicalizer;
 use CeusMedia\Mail\Message\Signer\Dkim;
 use CeusMedia\MailTest\TestCase;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 
 /**
@@ -72,11 +73,11 @@ class DkimTest extends TestCase
 
 	/**
 	 *	Signature is valid, message stays unchanged below the prepended header field.
-	 *	@dataProvider	provideModes
 	 *	@covers		::sign
 	 *	@covers		::renderField
 	 *	@covers		::foldSignature
 	 */
+	#[DataProvider( 'provideModes' )]
 	public function testSignIsVerifiable( string $headerMode, string $bodyMode, string $eol ): void
 	{
 		$message	= str_replace( "\r\n", $eol, $this->getRfcMessage() );
@@ -167,11 +168,11 @@ class DkimTest extends TestCase
 	}
 
 	/**
-	 *	@dataProvider	provideInvalidHeaders
 	 *	@covers		::setHeaders
 	 *	@covers		::normalizeHeaderNames
 	 *	@param		string[]	$headers
 	 */
+	#[DataProvider( 'provideInvalidHeaders' )]
 	public function testSetHeadersInvalid( array $headers ): void
 	{
 		$this->expectException( InvalidArgumentException::class );

@@ -69,7 +69,7 @@ class ClientTest extends TestCase
 		$client	= Client::getInstance();
 		//  Create a mock Connection, then a real Mailbox — the mock connection
 		//  prevents any real IMAP calls, and the destructor is safe.
-		$connection	= $this->createMock( \CeusMedia\Mail\Mailbox\Connection::class );
+		$connection	= $this->createStub( \CeusMedia\Mail\Mailbox\Connection::class );
 		$connection->method( 'disconnect' )->willReturn( TRUE );
 		$mailbox	= new \CeusMedia\Mail\Mailbox( $connection );
 		self::assertSame( $client, $client->setMailbox( $mailbox ) );
@@ -94,7 +94,7 @@ class ClientTest extends TestCase
 	public function testSetAndGetTransport(): void
 	{
 		$client	= Client::getInstance();
-		$transport	= $this->createMock( SMTP::class );
+		$transport	= $this->createStub( SMTP::class );
 		self::assertSame( $client, $client->setTransport( $transport ) );
 		self::assertInstanceOf( SMTP::class, $client->getTransport() );
 	}

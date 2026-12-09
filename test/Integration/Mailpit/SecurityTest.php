@@ -10,6 +10,7 @@ namespace CeusMedia\MailTest\Integration\Mailpit;
 use CeusMedia\Mail\Transport\Result;
 use CeusMedia\Mail\Transport\SMTP\Exception as SmtpException;
 use CeusMedia\Mail\Transport\SMTP\Response;
+use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 
 /**
@@ -30,12 +31,12 @@ class SecurityTest extends MailpitTestCase
 
 	/**
 	 *	Encrypted connection and login: on STARTTLS the client must greet again after the handshake (RFC 3207, 4.2).
-	 *	@dataProvider	secureInstanceProvider
 	 *	@covers			::send
 	 *	@covers			::setSecure
 	 *	@covers			::setImplicitTls
 	 *	@covers			::setAuth
 	 */
+	#[DataProvider( 'secureInstanceProvider' )]
 	public function testSendEncryptedWithLogin( string $instance ): void
 	{
 		$message	= $this->createMessage()->addText( 'Verschlüsselt' );
@@ -78,10 +79,10 @@ class SecurityTest extends MailpitTestCase
 
 	/**
 	 *	Certificate validation can be switched off, e.g. for self-signed certificates in development.
-	 *	@dataProvider	secureInstanceProvider
 	 *	@covers			::setSecure
 	 *	@covers			::send
 	 */
+	#[DataProvider( 'secureInstanceProvider' )]
 	public function testSendWithoutCertificateValidation( string $instance ): void
 	{
 		$message	= $this->createMessage()->addText( 'Ungeprüft' );
@@ -108,9 +109,9 @@ class SecurityTest extends MailpitTestCase
 	}
 
 	/**
-	 *	@dataProvider	secureInstanceProvider
 	 *	@covers			::send
 	 */
+	#[DataProvider( 'secureInstanceProvider' )]
 	public function testWrongPasswordIsRejected( string $instance ): void
 	{
 		$transport	= $this->createTransport( $instance )->setPassword( 'wrong' );
@@ -180,10 +181,10 @@ class SecurityTest extends MailpitTestCase
 
 	/**
 	 *	Verbose mode shows the dialog with a real server, but never the credentials.
-	 *	@dataProvider	secureInstanceProvider
 	 *	@covers			::send
 	 *	@covers			::sendChunk
 	 */
+	#[DataProvider( 'secureInstanceProvider' )]
 	public function testVerboseModeHidesCredentials( string $instance ): void
 	{
 		$transport	= $this->createTransport( $instance )->setVerbose( TRUE );

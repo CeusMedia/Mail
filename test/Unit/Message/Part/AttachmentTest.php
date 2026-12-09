@@ -29,6 +29,7 @@ class AttachmentTest extends TestCase
 
 	public function setup(): void
 	{
+		parent::setUp();
 		$this->delimiter	= Message::$delimiter;
 		$this->lineLength	= Message::$lineLength;
 	}

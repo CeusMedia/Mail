@@ -9,6 +9,7 @@ namespace CeusMedia\MailTest\Integration\Mailpit;
 
 use CeusMedia\Mail\Message;
 use CeusMedia\Mail\Message\Parser;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  *	Each message is checked twice: as decoded by Mailpit (independent parser)
@@ -43,9 +44,9 @@ class RoundtripTest extends MailpitTestCase
 
 	/**
 	 *	UTF-8 text, also with a line longer than the line length for wrapping, but below the SMTP limit of 998.
-	 *	@dataProvider	encodingProvider
 	 *	@covers			::render
 	 */
+	#[DataProvider( 'encodingProvider' )]
 	public function testTextRoundtrip( string $encoding ): void
 	{
 		$text		= "Grüße aus Köln!\r\n".trim( str_repeat( 'Größenänderung ', 10 ) )."\r\nEnde";
@@ -58,9 +59,9 @@ class RoundtripTest extends MailpitTestCase
 
 	/**
 	 *	SMTP ends data by a line with a single dot, so lines starting with a dot must be doubled on sending (RFC 5321, 4.5.2).
-	 *	@dataProvider	encodingProvider
 	 *	@covers			\CeusMedia\Mail\Transport\SMTP::send
 	 */
+	#[DataProvider( 'encodingProvider' )]
 	public function testLinesStartingWithDot( string $encoding ): void
 	{
 		$text		= "Erste Zeile\r\n.zweite Zeile\r\n..dritte Zeile\r\n.\r\nletzte Zeile";

@@ -28,8 +28,8 @@ class RendererTest extends TestCase
 
 	public function setup(): void
 	{
+		parent::setUp();
 		$this->renderer	= new Renderer();
-//		parent::__construct();
 	}
 
 	/**

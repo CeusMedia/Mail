@@ -10,6 +10,7 @@ namespace CeusMedia\MailTest\Integration\Mailpit;
 use CeusMedia\Mail\Message\Signer\Canonicalizer;
 use CeusMedia\Mail\Message\Signer\Dkim;
 use CeusMedia\MailTest\Message\Signer\DkimVerifier;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  *	Mailpit does not verify DKIM, so the received source is verified by the test verifier.
@@ -31,10 +32,10 @@ class DkimTest extends MailpitTestCase
 
 	/**
 	 *	Signature of a message with text, HTML and attachment is valid as received.
-	 *	@dataProvider	provideModes
 	 *	@covers		::send
 	 *	@covers		::setDkimSigner
 	 */
+	#[DataProvider( 'provideModes' )]
 	public function testSignedMessageIsVerifiable( string $headerMode, string $bodyMode ): void
 	{
 		$signer		= $this->createSigner( $headerMode, $bodyMode );

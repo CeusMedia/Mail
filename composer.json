@@ -38,7 +38,7 @@
     "brianium/paratest": "7.*",
     "ceus-media/bootstrap": "0.8.* | 0.8.x-dev",
     "ceus-media/doc-creator": "1.2.* | 1.2.x-dev",
-    "phpunit/phpunit": "10.*",
+    "phpunit/phpunit": "^13.0",
     "phpstan/phpstan": "2.*",
     "phpstan/phpstan-strict-rules": "2.*",
     "rector/rector": "2.*",
@@ -104,26 +104,26 @@
     ],
     "dev:phpunit-all": [
       "@dev:install-quiet",
-      "XDEBUG_MODE=coverage php vendor/bin/phpunit --configuration util/phpunit10.xml"
+      "XDEBUG_MODE=coverage php vendor/bin/phpunit --configuration util/phpunit13.xml"
     ],
     "dev:phpunit-all-coverage": [
       "@dev:install-quiet",
-      "XDEBUG_MODE=coverage php vendor/bin/phpunit --configuration util/phpunit10.xml"
+      "XDEBUG_MODE=coverage php vendor/bin/phpunit --configuration util/phpunit13.xml"
     ],
     "dev:phpunit-integration": [
       "@dev:install-quiet",
-      "XDEBUG_MODE=coverage php vendor/bin/phpunit --configuration util/phpunit10.xml --testsuite integration"
+      "XDEBUG_MODE=coverage php vendor/bin/phpunit --configuration util/phpunit13.xml --testsuite integration"
     ],
     "dev:phpunit-unit": [
       "@dev:install-quiet",
-      "XDEBUG_MODE=coverage php vendor/bin/phpunit --configuration util/phpunit10.xml --testsuite unit"
+      "XDEBUG_MODE=coverage php vendor/bin/phpunit --configuration util/phpunit13.xml --testsuite unit"
     ],
     "dev:mailpit-up": "util/mailpit/mailpit.sh up",
     "dev:mailpit-down": "util/mailpit/mailpit.sh down",
     "dev:phpunit-mailpit": [
       "@dev:install-quiet",
       "@dev:mailpit-up",
-      "XDEBUG_MODE=off php vendor/bin/phpunit --configuration util/phpunit10.xml --no-coverage test/Integration/Mailpit"
+      "XDEBUG_MODE=off php vendor/bin/phpunit --configuration util/phpunit13.xml --no-coverage test/Integration/Mailpit"
     ],
     "dev:rector": [
       "@dev:install-quiet",
