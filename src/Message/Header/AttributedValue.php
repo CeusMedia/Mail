@@ -96,7 +96,7 @@ class AttributedValue implements \Stringable
 	 */
 	public function getAttributes(): array
 	{
-		return (array) $this->attributes->getAll();
+		return $this->attributes->getAll();
 	}
 
 	/**

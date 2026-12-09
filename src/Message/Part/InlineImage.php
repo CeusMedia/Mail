@@ -218,7 +218,7 @@ class InlineImage extends MessagePart
 			$mimeType	= $this->getMimeTypeFromFile( $filePath );
 		if( !Str::hasContent( $fileName ) )
 			$fileName	= basename( $filePath );
- 		$this->content	= (string) $file->getContent();
+		$this->content	= $file->getContent();
 
 		$this->setFileName( $fileName );
 		if( FALSE !== ( $fileSize = filesize( $filePath ) ) )

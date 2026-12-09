@@ -219,7 +219,7 @@ class Attachment extends MessagePart
 			$mimeType	= $this->getMimeTypeFromFile( $realPath );
 		if( !Str::hasContent( $fileName ) )
 			$fileName	= basename( $realPath );
- 		$this->content	= (string) $file->getContent();
+		$this->content	= $file->getContent();
 		$this->setFileName( $fileName );
 		if( FALSE !== ( $fileSize = filesize( $realPath ) ) )
 			$this->setFileSize( $fileSize );
