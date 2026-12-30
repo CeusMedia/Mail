@@ -131,6 +131,13 @@ class AuthStrategyTest extends TestCase
 
 		$this->assertCount( 1, $connection->sentCommands );
 		$this->assertStringStartsWith( 'AUTH XOAUTH2 ', $connection->sentCommands[0] );
+		//  Fields are separated by control character 0x01 (^A)
+		$this->assertSame(
+			"user=user@example.com\x01auth=Bearer ya29.test_token\x01\x01",
+			base64_decode( substr( $connection->sentCommands[0], 13 ), TRUE )
+		);
+		//  Token is masked in verbose output
+		$this->assertSame( '[token hidden]', $connection->verboseMessages[0] );
 	}
 
 	public function testXoauth2AuthenticateFailure(): void
