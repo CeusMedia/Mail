@@ -75,8 +75,8 @@ class Xoauth2 implements AuthStrategy
 	public function authenticate( SmtpConnection $connection ): void
 	{
 		//  SASL IR: send initial response with AUTH command
-		//  Format: user=<username>\1auth=Bearer <token>\1\1
-		$saslIR	= sprintf( 'user=%s\1auth=Bearer %s\1\1', $this->username, $this->accessToken );
+		//  Format: user=<username>^Aauth=Bearer <token>^A^A (^A: control character 0x01, needs double quotes)
+		$saslIR	= sprintf( "user=%s\x01auth=Bearer %s\x01\x01", $this->username, $this->accessToken );
 
 		$connection->sendChunk( 'AUTH XOAUTH2 '.base64_encode( $saslIR ), '[token hidden]' );
 		$response	= $connection->readResponse();
