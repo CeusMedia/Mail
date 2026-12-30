@@ -5,6 +5,7 @@
 	* Remove deprecated methods: create() of Address, Address\Parser, Address\Renderer, Address\Collection\Parser and Address\Collection\Renderer (use getInstance), Availability::getLastError and getLastErrorValue (use getLastResponse), Client::find (use search).
 	* SMTP: AUTH by strategies (new interface Transport\SMTP\Auth\AuthStrategy): Login, Plain (RFC 4616) and Xoauth2, new method setAuthStrategy; AUTH LOGIN stays default for username and password.
 	* SMTP: Failed AUTH strategy throws SMTP exception with code ERROR_LOGIN_FAILED and server response; credentials and tokens hidden in verbose output.
+	* SMTP: Close connection if AUTH strategy fails, e.g. on a rejected XOAUTH2 token.
 	* SMTP: DKIM signing of sent messages, new method setDkimSigner.
 	* DKIM: New signer Message\Signer\Dkim (RFC 6376, RSA-SHA256, key of at least 1024 bits): prepends DKIM-Signature, message unchanged; canonicalization relaxed (default) or simple for headers and body (Message\Signer\Canonicalizer), computed for CRLF also for messages with LF.
 	* DKIM: Signs From, Reply-To, Subject, Date, To, Cc, Message-ID, In-Reply-To, References, MIME-Version and Content-Type if present (setHeaders), oversigns From and Subject (setOversignHeaders), never Bcc; DNS record by getDnsName and getDnsRecord.
