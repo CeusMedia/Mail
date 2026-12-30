@@ -11,6 +11,7 @@ use CeusMedia\Mail\Message;
 use CeusMedia\Mail\Message\Signer\Dkim;
 use CeusMedia\Mail\Transport\Result;
 use CeusMedia\Mail\Transport\SMTP;
+use CeusMedia\Mail\Transport\SMTP\Auth\Xoauth2;
 use CeusMedia\Mail\Transport\SMTP\Exception as SmtpException;
 use CeusMedia\Mail\Transport\SMTP\Response;
 use CeusMedia\Mail\Transport\SMTP\Socket;
@@ -133,6 +134,26 @@ class SMTPTest extends TestCase
 		$this->expectException( SmtpException::class );
 		$this->expectExceptionMessage( '5.7.139' );
 		$this->createTransport( $socket, 587 )->send( $this->createMessage() );
+	}
+
+	/**
+	 *	A rejected token is reported as failed login, and the connection is closed at once, not only on destruction of the socket.
+	 *	@covers		::send
+	 */
+	public function testFailedTokenLoginClosesConnection(): void
+	{
+		$socket		= new FakeServerSocket( FALSE, '535 5.7.3 Authentication unsuccessful' );
+		$transport	= $this->createTransport( $socket, 25 )->setAuthStrategy( new Xoauth2( 'user@example.org', 'token' ) );
+		try{
+			$transport->send( $this->createMessage() );
+			self::fail( 'Exception expected' );
+		}
+		catch( SmtpException $e ){
+			self::assertSame( Response::ERROR_LOGIN_FAILED, $e->getCode() );
+			self::assertStringContainsString( '5.7.3', $e->getMessage() );
+		}
+		self::assertTrue( $socket->closed );
+		self::assertNotContains( 'MAIL', $socket->getCommands() );
 	}
 
 	/**
@@ -333,6 +354,8 @@ class FakeServerSocket extends Socket
 {
 	public bool $cryptoEnabled	= FALSE;
 
+	public bool $closed			= FALSE;
+
 	/** @var array<string,string> $rcptAnswers	Answers to RCPT TO by address, default: accepted */
 	public array $rcptAnswers	= [];
 
@@ -382,11 +405,13 @@ class FakeServerSocket extends Socket
 
 	public function open( bool $forceReopen = FALSE ): Response
 	{
+		$this->closed	= FALSE;
 		return $this->answer( '220 smtp.example.org ESMTP' );
 	}
 
 	public function close(): self
 	{
+		$this->closed	= TRUE;
 		return $this;
 	}
 

@@ -237,12 +237,15 @@ class SMTP implements SmtpConnection
 				$strategy->authenticate( $this );
 			}
 			catch( SmtpException $e ){
+				$this->socket->close();
 				//  checkResponse() throws SmtpException with Response — normalize code to LOGIN_FAILED
 				$wrapped	= new SmtpException( $e->getMessage(), SmtpResponse::ERROR_LOGIN_FAILED );
 				$wrapped->setResponse( $e->getResponse() );
 				throw $wrapped;
 			}
 			catch( RuntimeException $e ){
+				//  strategies using readResponse() leave the connection open
+				$this->socket->close();
 				//  Wrap AUTH strategy exceptions as SMTP exceptions
 				throw new SmtpException( $e->getMessage(), SmtpResponse::ERROR_LOGIN_FAILED );
  			}
